@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1018" />
+    <meta name="description" content="A focused, read-only health check for any public Solana wallet." />
+    <title>Wallet Pulse | Solana</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <a class="brand-lockup" href="./" aria-label="Wallet Pulse home"><span class="brand-mark" aria-hidden="true">WP</span><span><span class="eyebrow">SOLANA / READ-ONLY</span><span class="brand-name">Wallet Pulse</span></span></a>
+        <div class="header-actions"><span class="live-state"><span class="live-dot" id="live-dot"></span><span id="last-updated">Ready to inspect</span></span><button class="icon-button" id="share" type="button" title="Copy a shareable wallet link" aria-label="Copy shareable link">↗</button></div>
+      </header>
+
+      <section class="hero"><div class="hero-copy"><p class="eyebrow accent">WALLET HEALTH CHECK</p><h1>Know what your wallet is doing.</h1><p class="lede">A focused daily readout for public Solana addresses. See value, activity, and token exposure without signing a transaction.</p></div><div class="hero-note"><span class="note-kicker">PUBLIC DATA ONLY</span><p>Your keys never leave your wallet. Pulse only reads Solana RPC data.</p><span class="read-only-badge">NO SIGNATURES</span></div></section>
+
+      <section class="query-panel" aria-label="Wallet lookup">
+        <div class="query-top"><div><p class="field-label">Wallet address</p><p class="field-help">Paste a public address or connect an injected wallet.</p></div><button class="secondary-button" id="connect" type="button"><span aria-hidden="true">◎</span> Connect wallet</button></div>
+        <div class="query-row"><div class="address-wrap"><span class="address-icon" aria-hidden="true">◎</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Enter a Solana public address" aria-label="Solana public wallet address" /><button class="clear-button" id="clear" type="button" aria-label="Clear address" title="Clear address">×</button></div><label class="network-wrap" for="network"><span>Network</span><select id="network"><option value="mainnet-beta">Mainnet</option><option value="devnet">Devnet</option></select></label><button class="primary-button" id="load" type="button">Inspect wallet <span aria-hidden="true">→</span></button></div>
+        <div class="query-footer"><p class="hint"><span class="secure-icon" aria-hidden="true">▣</span> Read-only lookup. No wallet connection or signature is required.</p><div class="recent-wrap" id="recent-wrap" hidden><span>Recent</span><div class="recent-list" id="recent-list"></div></div></div>
+      </section>
+
+      <div class="status-line" id="status" role="status" aria-live="polite"><span class="status-bullet"></span><span id="status-text">Enter an address to begin.</span></div>
+
+      <section class="overview" aria-label="Wallet summary"><div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Wallet overview</h2></div><div class="heading-actions"><span class="network-pill" id="network-pill">MAINNET</span><button class="refresh-button" id="refresh" type="button" title="Refresh wallet data" aria-label="Refresh wallet data">↻</button></div></div><div class="stats"><article class="stat-card stat-primary"><span class="stat-label">SOL balance</span><strong id="balance">-</strong><small id="balance-sub">Awaiting wallet</small></article><article class="stat-card"><span class="stat-label">Token accounts</span><strong id="token-count">-</strong><small id="token-count-sub">Non-zero SPL accounts</small></article><article class="stat-card"><span class="stat-label">Recent activity</span><strong id="tx-count">-</strong><small id="tx-count-sub">Latest signatures found</small></article><article class="stat-card"><span class="stat-label">Last seen</span><strong class="last-seen" id="last-seen">-</strong><small id="last-seen-sub">Latest confirmed signature</small></article></div><div class="wallet-strip"><span class="wallet-strip-label">INSPECTING</span><strong id="address-stat">No wallet selected</strong><span id="address-network">Public key</span><a class="text-link" id="explorer-address" href="#" target="_blank" rel="noreferrer" hidden>Open in Explorer ↗</a></div></section>
+
+      <section class="content-grid"><article class="panel activity-panel"><div class="panel-heading"><div><p class="eyebrow">SIGNATURES</p><h2>Recent activity</h2></div><span class="panel-meta" id="activity-network">MAINNET</span></div><div class="table-head activity-head"><span>Signature</span><span>Status / time</span></div><ol id="transactions" class="transaction-list"><li class="empty-state"><span class="empty-icon">◌</span><span><strong>No wallet loaded</strong><small>Inspect an address to see its latest signatures.</small></span></li></ol></article><article class="panel token-panel"><div class="panel-heading"><div><p class="eyebrow">ASSET EXPOSURE</p><h2>SPL token holdings</h2></div><span class="panel-meta" id="token-network">MAINNET</span></div><div class="table-head token-head"><span>Mint</span><span>Balance</span></div><ul id="tokens" class="token-list"><li class="empty-state"><span class="empty-icon">◇</span><span><strong>No wallet loaded</strong><small>Token accounts will appear here.</small></span></li></ul></article></section>
+
+      <section class="insight-band"><div><p class="eyebrow accent">PULSE NOTES</p><h2 id="insight-title">A clearer read on wallet activity.</h2><p id="insight-copy">Load a wallet to surface its latest confirmed movement and asset mix.</p></div><div class="insight-facts"><div><span class="fact-icon">◷</span><p><strong>Confirmed data</strong><small>Read from Solana RPC</small></p></div><div><span class="fact-icon">↗</span><p><strong>Explorer-ready</strong><small>Trace every signature</small></p></div><div><span class="fact-icon">◎</span><p><strong>Private by design</strong><small>No keys or signatures</small></p></div></div></section>
+
+      <footer><span>Wallet Pulse <em>v1 MVP</em></span><span>Powered by Solana JSON-RPC · Public data only</span><a href="https://docs.solana.com/" target="_blank" rel="noreferrer">Protocol docs ↗</a></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./rpc-config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
